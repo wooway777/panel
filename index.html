@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>重点研发项目中期评审演示总控台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="rail" aria-label="演示模块导航">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="brand-kicker">Midterm Review</p>
+            <h1>演示总控台</h1>
+          </div>
+        </div>
+        <nav class="section-nav">
+          <a href="#signature">标志性成果</a>
+          <a href="#indicators">项目指标覆盖</a>
+          <a href="#highlights">课题亮点成果</a>
+        </nav>
+        <div class="review-meta">
+          <div>
+            <span>总时长</span>
+            <strong>约 30 分钟</strong>
+          </div>
+          <div>
+            <span>演示入口</span>
+            <strong id="entryCount">25 个</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">重点研发项目中期评审</p>
+            <h2>项目成果与指标演示首页</h2>
+            <p class="hero-copy">
+              按评审议程组织全部演示入口，覆盖项目标志性成果、指标覆盖与课题亮点成果。
+            </p>
+          </div>
+          <div class="hero-panel" aria-label="演示结构概览">
+            <div class="orbit-visual" aria-hidden="true">
+              <span class="node node-a"></span>
+              <span class="node node-b"></span>
+              <span class="node node-c"></span>
+              <span class="node node-d"></span>
+            </div>
+            <dl>
+              <div>
+                <dt>01</dt>
+                <dd>成果演示</dd>
+              </div>
+              <div>
+                <dt>02</dt>
+                <dd>指标覆盖</dd>
+              </div>
+              <div>
+                <dt>03</dt>
+                <dd>课题亮点</dd>
+              </div>
+            </dl>
+          </div>
+        </header>
+
+        <section class="demo-section signature" id="signature">
+          <div class="section-heading">
+            <div>
+              <p class="section-index">Part 01</p>
+              <h3>项目标志性成果</h3>
+            </div>
+            <span>约 10 分钟</span>
+          </div>
+          <div class="button-grid feature-grid" id="signatureGrid"></div>
+        </section>
+
+        <section class="demo-section indicators" id="indicators">
+          <div class="section-heading">
+            <div>
+              <p class="section-index">Part 02</p>
+              <h3>项目指标覆盖</h3>
+            </div>
+            <span>每项约 2 分钟</span>
+          </div>
+          <div class="indicator-layout" id="indicatorGrid"></div>
+        </section>
+
+        <section class="demo-section highlights" id="highlights">
+          <div class="section-heading">
+            <div>
+              <p class="section-index">Part 03</p>
+              <h3>课题亮点成果</h3>
+            </div>
+            <span>每项约 2 分钟</span>
+          </div>
+          <div class="button-grid highlight-grid" id="highlightGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

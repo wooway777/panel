@@ -1,0 +1,6 @@
+.secrets/
+platforms.local.json
+node_modules/
+*.log
+__pycache__/
+*.pyc
