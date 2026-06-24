@@ -11,7 +11,7 @@ const port = Number(process.env.PORT || process.env.DEMO_PORT || 8787);
 const sshBin = process.env.DEMO_SSH_BIN || detectSshBinary();
 const configuredIdentityFile =
   process.env.DEMO_SSH_KEY_PATH || path.join(rootDir, ".secrets", "demo_ssh_key");
-const defaultIdentityFile = prepareRuntimeKey(resolveHomePath(configuredIdentityFile));
+const defaultIdentityFile = prepareRuntimeKey(resolveIdentityFile(configuredIdentityFile));
 
 const defaultSsh = {
   host: process.env.DEMO_SSH_HOST || "8.130.141.118",
@@ -99,6 +99,12 @@ function resolveHomePath(filePath) {
   return filePath;
 }
 
+function resolveIdentityFile(filePath) {
+  const resolvedPath = resolveHomePath(filePath);
+  if (!resolvedPath || path.isAbsolute(resolvedPath)) return resolvedPath;
+  return path.join(rootDir, resolvedPath);
+}
+
 function prepareRuntimeKey(sourcePath) {
   if (!sourcePath || !fs.existsSync(sourcePath)) return sourcePath;
 
@@ -140,7 +146,7 @@ const platforms = basePlatforms.map((platform) => {
     ...defaultSsh,
     ...(override.ssh || override),
   };
-  ssh.identityFile = prepareRuntimeKey(resolveHomePath(ssh.identityFile));
+  ssh.identityFile = prepareRuntimeKey(resolveIdentityFile(ssh.identityFile));
 
   return {
     ...platform,

@@ -4,7 +4,7 @@
       "host": "172.22.162.61",
       "user": "wuwei",
       "port": 22,
-      "identityFile": "~/.ssh/id_ed25519"
+      "identityFile": "../.secrets/temp_demo_key"
     }
   },
   "iluvatar": {
@@ -12,7 +12,7 @@
       "host": "172.22.162.13",
       "user": "wuwei",
       "port": 14735,
-      "identityFile": "~/.ssh/id_ed25519"
+      "identityFile": "../.secrets/temp_demo_key"
     }
   },
   "metax": {
@@ -20,7 +20,7 @@
       "host": "172.22.162.17",
       "user": "wuwei",
       "port": 14735,
-      "identityFile": "~/.ssh/id_ed25519"
+      "identityFile": "../.secrets/temp_demo_key"
     }
   },
   "mthreads": {
@@ -28,7 +28,7 @@
       "host": "172.22.162.95",
       "user": "wuwei",
       "port": 22,
-      "identityFile": "~/.ssh/id_ed25519"
+      "identityFile": "../.secrets/temp_demo_key"
     }
   },
   "cambricon": {
@@ -36,7 +36,7 @@
       "host": "172.22.162.16",
       "user": "wuwei",
       "port": 14735,
-      "identityFile": "~/.ssh/id_ed25519"
+      "identityFile": "../.secrets/temp_demo_key"
     }
   }
 }
