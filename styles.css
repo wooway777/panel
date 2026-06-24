@@ -808,6 +808,100 @@ button {
   padding: 0 12px;
 }
 
+.command-template-form {
+  display: grid;
+  grid-template-columns: minmax(130px, 170px) minmax(0, 1fr) 110px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.command-name-wrap input {
+  min-width: 0;
+}
+
+.command-template-list-wrap {
+  border: 1px solid #26313f;
+  border-radius: 8px;
+  padding: 12px;
+  background: #0f141d;
+}
+
+.command-template-list-wrap h3 {
+  margin: 0 0 8px;
+  color: #dbeafe;
+  font-size: 14px;
+}
+
+.command-template-list {
+  display: grid;
+  gap: 8px;
+}
+
+.command-template-empty {
+  margin: 4px 0 0;
+  color: #8ea5b4;
+}
+
+.command-template-item {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #101721;
+}
+
+.command-template-meta {
+  min-width: 0;
+}
+
+.command-template-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #e2edf7;
+  margin-bottom: 2px;
+}
+
+.command-template-command {
+  margin: 0;
+  color: #9fb5c6;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.command-template-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.command-template-actions button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344054;
+  font-weight: 800;
+}
+
+.command-template-fill {
+  background: color-mix(in srgb, var(--teal), #ffffff 88%);
+}
+
+.command-template-delete {
+  background: #fff2f2;
+  color: #7f1d1d;
+}
+
+.command-template-actions button:hover {
+  filter: brightness(0.97);
+}
+
+
 .terminal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1496,6 +1590,8 @@ button {
 
   .platform-topbar,
   .command-bar,
+  .command-template-form,
+  .command-template-item,
   .terminal-grid,
   .accelerator-strip {
     grid-template-columns: 1fr;
@@ -1503,6 +1599,10 @@ button {
 
   .connection-summary {
     text-align: left;
+  }
+
+  .command-template-actions {
+    justify-content: flex-start;
   }
 
   .terminal-output {

@@ -36,10 +36,13 @@ const DEFAULT_PLATFORMS = [
   },
 ];
 
+const COMMAND_TEMPLATE_STORAGE_KEY = "midterm-demo-command-templates";
+
 const state = {
   platforms: DEFAULT_PLATFORMS,
   open: new Set(),
   sessions: new Map(),
+  commandTemplates: loadCommandTemplates(),
   eventSource: null,
 };
 
@@ -48,12 +51,123 @@ const els = {
   terminalGrid: document.querySelector("#terminalGrid"),
   commandForm: document.querySelector("#commandForm"),
   commandInput: document.querySelector("#commandInput"),
+  commandTemplateForm: document.querySelector("#commandTemplateForm"),
+  commandNameInput: document.querySelector("#commandNameInput"),
+  commandTemplateInput: document.querySelector("#commandTemplateInput"),
+  commandTemplateList: document.querySelector("#commandTemplateList"),
   selectedCount: document.querySelector("#selectedCount"),
   serviceState: document.querySelector("#serviceState"),
   reconnectOpen: document.querySelector("#reconnectOpen"),
   clearOpen: document.querySelector("#clearOpen"),
   closeOpen: document.querySelector("#closeOpen"),
 };
+
+function commandTemplateId() {
+  return "tpl-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+}
+
+function loadCommandTemplates() {
+  try {
+    const raw = localStorage.getItem(COMMAND_TEMPLATE_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .map((item) => ({
+        id: item && item.id ? item.id : commandTemplateId(),
+        name: typeof item?.name === "string" ? item.name.trim() : "",
+        command: typeof item?.command === "string" ? item.command.trim() : "",
+      }))
+      .filter((item) => item.name && item.command);
+  } catch {
+    return [];
+  }
+}
+
+function saveCommandTemplates() {
+  try {
+    localStorage.setItem(COMMAND_TEMPLATE_STORAGE_KEY, JSON.stringify(state.commandTemplates));
+  } catch {
+    // Storage 不可用时直接跳过持久化
+  }
+}
+
+function addCommandTemplate(name, command) {
+  state.commandTemplates.unshift({
+    id: commandTemplateId(),
+    name,
+    command,
+  });
+  saveCommandTemplates();
+  renderCommandTemplateList();
+}
+
+function fillCommandTemplate(template) {
+  els.commandInput.value = template.command;
+  els.commandTemplateInput.value = template.command;
+  els.commandInput.focus();
+}
+
+function removeCommandTemplate(id) {
+  state.commandTemplates = state.commandTemplates.filter((item) => item.id !== id);
+  saveCommandTemplates();
+  renderCommandTemplateList();
+}
+
+function renderCommandTemplateList() {
+  if (!els.commandTemplateList) return;
+
+  if (state.commandTemplates.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "command-template-empty";
+    empty.textContent = "暂无已保存命令。";
+    els.commandTemplateList.replaceChildren(empty);
+    return;
+  }
+
+  const rows = state.commandTemplates.map((item) => {
+    const row = document.createElement("div");
+    row.className = "command-template-item";
+
+    const meta = document.createElement("div");
+    meta.className = "command-template-meta";
+
+    const name = document.createElement("div");
+    name.className = "command-template-name";
+    name.textContent = item.name;
+
+    const command = document.createElement("pre");
+    command.className = "command-template-command";
+    command.textContent = item.command;
+    command.title = item.command;
+
+    meta.append(name, command);
+
+    const actions = document.createElement("div");
+    actions.className = "command-template-actions";
+
+    const fillButton = document.createElement("button");
+    fillButton.type = "button";
+    fillButton.className = "command-template-fill";
+    fillButton.textContent = "填充";
+    fillButton.setAttribute("aria-label", "填充 " + item.name + " 命令");
+    fillButton.addEventListener("click", () => fillCommandTemplate(item));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "command-template-delete";
+    deleteButton.textContent = "删除";
+    deleteButton.setAttribute("aria-label", "删除 " + item.name + " 命令");
+    deleteButton.addEventListener("click", () => removeCommandTemplate(item.id));
+
+    actions.append(fillButton, deleteButton);
+    row.append(meta, actions);
+    return row;
+  });
+
+  els.commandTemplateList.replaceChildren(...rows);
+}
 
 function platformById(id) {
   return state.platforms.find((platform) => platform.id === id);
@@ -70,8 +184,7 @@ function setServiceState(text, online) {
 
 function updateWindowCount() {
   const count = state.open.size;
-  els.selectedCount.textContent = `${count} 个 Shell 窗口`;
-  els.commandInput.disabled = count === 0;
+  els.selectedCount.textContent = count + " 个 Shell 窗口";
 }
 
 function statusText(status) {
@@ -301,6 +414,22 @@ function bindControls() {
     });
   });
 
+  els.commandTemplateForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = els.commandNameInput.value.trim();
+    const command = els.commandTemplateInput.value.trim();
+
+    if (!name || !command) {
+      setServiceState("请输入命令名称与内容", false);
+      return;
+    }
+
+    addCommandTemplate(name, command);
+    els.commandNameInput.value = "";
+    els.commandTemplateInput.value = "";
+    els.commandNameInput.focus();
+  });
+
   els.reconnectOpen.addEventListener("click", () => {
     const targets = openIds();
     targets.forEach((id) => state.sessions.delete(id));
@@ -374,6 +503,8 @@ async function init() {
   } catch (error) {
     setServiceState("本地服务未启动", false);
   }
+
+  renderCommandTemplateList();
 }
 
 init();

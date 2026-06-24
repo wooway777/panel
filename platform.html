@@ -88,6 +88,35 @@
           <button class="command-submit" type="submit">同步执行</button>
         </form>
 
+        <form class="command-template-form" id="commandTemplateForm" aria-label="添加常用命令">
+          <label class="command-input-wrap command-name-wrap" for="commandNameInput">
+            <span>名称</span>
+            <input
+              id="commandNameInput"
+              name="commandName"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="例如：检查环境"
+            />
+          </label>
+          <label class="command-input-wrap" for="commandTemplateInput">
+            <span>$</span>
+            <input
+              id="commandTemplateInput"
+              name="commandTemplate"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="输入要保存的 shell 命令，例如：hostname && uname -a"
+            />
+          </label>
+          <button class="command-submit" type="submit">添加</button>
+        </form>
+
+        <div class="command-template-list-wrap">
+          <h3>已保存命令</h3>
+          <div id="commandTemplateList" class="command-template-list"></div>
+        </div>
+
         <div class="command-actions" aria-label="终端操作">
           <button type="button" id="reconnectOpen">重连全部窗口</button>
           <button type="button" id="clearOpen">清空全部窗口</button>
