@@ -50,7 +50,37 @@ const basePlatforms = [
     name: "寒武纪",
     shortName: "Cambricon",
     accent: "#bc4160",
+    },
+  {
+    id: "ascend",
+    name: "昇腾",
+    shortName: "Ascend",
+    accent: "#1472d0",
   },
+  {
+    id: "alippu",
+    name: "阿里PPU",
+    shortName: "Ali PPU",
+    accent: "#0f766e",
+  },
+  {
+    id: "hygon",
+    name: "海光",
+    shortName: "Hygon",
+    accent: "#7c3aed",
+  },
+  {
+    id: "hpcc",
+    name: "沐曦HPCC",
+    shortName: "HPCC",
+    accent: "#2f855a",
+  },
+  {
+    id: "tg150",
+    name: "天数TG150",
+    shortName: "TG150",
+    accent: "#1d4ed8",
+  }
 ];
 
 const mimeTypes = new Map([
@@ -267,6 +297,33 @@ function sshCommandArgs(ssh, command) {
     String(ssh.port || 22),
   ];
 
+  const forwardList = Array.isArray(ssh.remoteForwards)
+    ? ssh.remoteForwards
+    : ssh.remoteForward
+    ? [ssh.remoteForward]
+    : [];
+
+  for (const forward of forwardList) {
+    if (!forward) continue;
+    if (typeof forward === "string") {
+      const parts = forward.trim().split(/\s+/);
+      if (parts.length === 2) {
+        args.push("-R", parts[0] + ":" + parts[1]);
+      } else {
+        args.push("-R", forward.trim());
+      }
+    } else if (Array.isArray(forward) && forward.length >= 2) {
+      args.push("-R", String(forward[0]) + ":" + String(forward[1]));
+    } else if (typeof forward === "object") {
+      const listenPort = forward.listenPort || forward.bindPort;
+      const host = forward.host;
+      const hostPort = forward.hostPort;
+      if (listenPort && host && hostPort) {
+        args.push("-R", String(listenPort) + ":" + host + ":" + hostPort);
+      }
+    }
+  }
+
   if (ssh.identityFile && fs.existsSync(ssh.identityFile)) {
     args.push("-i", ssh.identityFile);
   }
@@ -274,6 +331,7 @@ function sshCommandArgs(ssh, command) {
   args.push(`${ssh.user}@${ssh.host}`, command);
   return args;
 }
+
 
 function runRemoteCommand(platform, command, timeoutMs = 7000) {
   return new Promise((resolve) => {
@@ -988,8 +1046,6 @@ function sshArgs(ssh) {
   const args = [
     "-tt",
     "-o",
-    "BatchMode=yes",
-    "-o",
     "StrictHostKeyChecking=accept-new",
     "-o",
     "ServerAliveInterval=20",
@@ -1001,6 +1057,33 @@ function sshArgs(ssh) {
     String(ssh.port || 22),
   ];
 
+  const forwardList = Array.isArray(ssh.remoteForwards)
+    ? ssh.remoteForwards
+    : ssh.remoteForward
+    ? [ssh.remoteForward]
+    : [];
+
+  for (const forward of forwardList) {
+    if (!forward) continue;
+    if (typeof forward === "string") {
+      const parts = forward.trim().split(/\s+/);
+      if (parts.length === 2) {
+        args.push("-R", parts[0] + ":" + parts[1]);
+      } else {
+        args.push("-R", forward.trim());
+      }
+    } else if (Array.isArray(forward) && forward.length >= 2) {
+      args.push("-R", String(forward[0]) + ":" + String(forward[1]));
+    } else if (typeof forward === "object") {
+      const listenPort = forward.listenPort || forward.bindPort;
+      const host = forward.host;
+      const hostPort = forward.hostPort;
+      if (listenPort && host && hostPort) {
+        args.push("-R", String(listenPort) + ":" + host + ":" + hostPort);
+      }
+    }
+  }
+
   if (ssh.identityFile && fs.existsSync(ssh.identityFile)) {
     args.push("-i", ssh.identityFile);
   }
@@ -1008,6 +1091,7 @@ function sshArgs(ssh) {
   args.push(`${ssh.user}@${ssh.host}`);
   return args;
 }
+
 
 function broadcast(event, payload) {
   const message = `event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`;

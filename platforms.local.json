@@ -1,7 +1,7 @@
 {
   "nvidia": {
     "ssh": {
-      "host": "172.22.163.40",
+      "host": "172.22.162.61",
       "user": "wuwei",
       "port": 22,
       "identityFile": "~/.ssh/id_ed25519"
@@ -34,6 +34,47 @@
   "cambricon": {
     "ssh": {
       "host": "172.22.162.16",
+      "user": "wuwei",
+      "port": 14735,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "ascend": {
+    "ssh": {
+      "host": "172.22.162.27",
+      "user": "wuwei",
+      "port": 14735,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "alippu": {
+    "ssh": {
+      "host": "172.22.162.103",
+      "user": "root",
+      "port": 22,
+      "identityFile": "~/.ssh/id_ed25519",
+      "remoteForward": "17890 127.0.0.1:7890"
+    }
+  },
+  "hygon": {
+    "ssh": {
+      "host": "172.22.162.57",
+      "user": "wuwei",
+      "port": 14735,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "hpcc": {
+    "ssh": {
+      "host": "172.22.162.17",
+      "user": "wuwei",
+      "port": 14735,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "tg150": {
+    "ssh": {
+      "host": "172.22.162.58",
       "user": "wuwei",
       "port": 14735,
       "identityFile": "~/.ssh/id_ed25519"
