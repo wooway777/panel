@@ -17,9 +17,9 @@
   },
   "metax": {
     "ssh": {
-      "host": "172.22.162.49",
+      "host": "172.22.162.17",
       "user": "wuwei",
-      "port": 22,
+      "port": 14735,
       "identityFile": "~/.ssh/id_ed25519"
     }
   },
