@@ -1,0 +1,42 @@
+{
+  "nvidia": {
+    "ssh": {
+      "host": "172.22.163.40",
+      "user": "wuwei",
+      "port": 22,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "iluvatar": {
+    "ssh": {
+      "host": "172.22.162.13",
+      "user": "wuwei",
+      "port": 14735,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "metax": {
+    "ssh": {
+      "host": "172.22.162.49",
+      "user": "wuwei",
+      "port": 22,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "mthreads": {
+    "ssh": {
+      "host": "172.22.162.95",
+      "user": "wuwei",
+      "port": 22,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  },
+  "cambricon": {
+    "ssh": {
+      "host": "172.22.162.16",
+      "user": "wuwei",
+      "port": 14735,
+      "identityFile": "~/.ssh/id_ed25519"
+    }
+  }
+}

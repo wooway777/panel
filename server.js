@@ -11,7 +11,7 @@ const port = Number(process.env.PORT || process.env.DEMO_PORT || 8787);
 const sshBin = process.env.DEMO_SSH_BIN || detectSshBinary();
 const configuredIdentityFile =
   process.env.DEMO_SSH_KEY_PATH || path.join(rootDir, ".secrets", "demo_ssh_key");
-const defaultIdentityFile = prepareRuntimeKey(configuredIdentityFile);
+const defaultIdentityFile = prepareRuntimeKey(resolveHomePath(configuredIdentityFile));
 
 const defaultSsh = {
   host: process.env.DEMO_SSH_HOST || "8.130.141.118",
@@ -90,6 +90,15 @@ function detectSshBinary() {
   return detectGitTool("ssh.exe") || "ssh";
 }
 
+function resolveHomePath(filePath) {
+  if (!filePath) return filePath;
+  if (filePath === "~") return os.homedir();
+  if (filePath.startsWith("~/") || filePath.startsWith("~\\")) {
+    return path.join(os.homedir(), filePath.slice(2));
+  }
+  return filePath;
+}
+
 function prepareRuntimeKey(sourcePath) {
   if (!sourcePath || !fs.existsSync(sourcePath)) return sourcePath;
 
@@ -131,7 +140,7 @@ const platforms = basePlatforms.map((platform) => {
     ...defaultSsh,
     ...(override.ssh || override),
   };
-  ssh.identityFile = prepareRuntimeKey(ssh.identityFile);
+  ssh.identityFile = prepareRuntimeKey(resolveHomePath(ssh.identityFile));
 
   return {
     ...platform,
