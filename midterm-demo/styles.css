@@ -736,7 +736,7 @@ button {
 
 .command-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-columns: 300px minmax(0, 1fr) 132px;
   gap: 10px;
   align-items: stretch;
 }
@@ -757,6 +757,34 @@ button {
 .command-input-wrap span {
   color: #8ee0d8;
   font-weight: 900;
+}
+
+.command-select-wrap {
+  max-width: 320px;
+  grid-template-columns: 40px minmax(0, 1fr);
+}
+
+.command-select-wrap span {
+  color: #95f5d5;
+}
+
+.command-select-wrap select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: #121821;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.command-select-wrap select option {
+  background: #121821;
+  color: #f8fafc;
 }
 
 .command-input-wrap input {

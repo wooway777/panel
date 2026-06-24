@@ -75,6 +75,21 @@
         </div>
 
         <form class="command-bar" id="commandForm">
+          <label class="command-input-wrap command-select-wrap" for="modelSelect">
+            <span>模型</span>
+            <select id="modelSelect" name="model">
+              <option value="">选择模型</option>
+              <option value="python examples/test_infer.py --model=$MODELS/Qwen3-0.6B/">Qwen3 0.6B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/9G7B_MHA/">9G 7B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/9g_8b_thinking/">9G 8B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/Baichuan2-7B-Chat/">Baichuan2 7B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/GLM-4-9B-0414/">GLM 4 9B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/Meta-Llama-3.1-8B-Instruct/">Llama 3.1 8B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/Llama-3.2-3B-Instruct/">Llama-3.2-3B-Instruct</option>
+              <option value="python examples/test_infer.py --model=$MODELS/mistralai_Mistral-7B-Instruct-v0.1/">Mistral 7B</option>
+              <option value="python examples/test_infer.py --model=$MODELS/zai-org_chatglm3-6b/">ChatGLM3-6b</option>
+            </select>
+          </label>
           <label class="command-input-wrap" for="commandInput">
             <span>$</span>
             <input
@@ -89,6 +104,12 @@
         </form>
 
         <div class="command-actions" aria-label="终端操作">
+          <button type="button" id="startDocker">启动docker</button>
+          <button type="button" id="enterDocker">进入docker</button>
+          <button type="button" id="goDemoDir">前往展示目录</button>
+          <button type="button" id="goInfiniLM">前往InfiniLM</button>
+          <button type="button" id="goTopoProfiler">前往Topo-profiler</button>
+          <button type="button" id="topoCommand">Topo指令</button>
           <button type="button" id="reconnectOpen">重连全部窗口</button>
           <button type="button" id="clearOpen">清空全部窗口</button>
           <button type="button" id="closeOpen">关闭全部窗口</button>

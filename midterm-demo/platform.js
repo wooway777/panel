@@ -47,9 +47,16 @@ const els = {
   platformButtons: document.querySelector("#platformButtons"),
   terminalGrid: document.querySelector("#terminalGrid"),
   commandForm: document.querySelector("#commandForm"),
+  modelSelect: document.querySelector("#modelSelect"),
   commandInput: document.querySelector("#commandInput"),
   selectedCount: document.querySelector("#selectedCount"),
   serviceState: document.querySelector("#serviceState"),
+  startDocker: document.querySelector("#startDocker"),
+  enterDocker: document.querySelector("#enterDocker"),
+  goDemoDir: document.querySelector("#goDemoDir"),
+  goInfiniLM: document.querySelector("#goInfiniLM"),
+  goTopoProfiler: document.querySelector("#goTopoProfiler"),
+  topoCommand: document.querySelector("#topoCommand"),
   reconnectOpen: document.querySelector("#reconnectOpen"),
   clearOpen: document.querySelector("#clearOpen"),
   closeOpen: document.querySelector("#closeOpen"),
@@ -291,6 +298,41 @@ function bindControls() {
     const button = event.target.closest(".accelerator-button");
     if (!button) return;
     openPlatform(button.dataset.platformId);
+  });
+
+  els.modelSelect.addEventListener("change", () => {
+    if (!els.modelSelect.value) return;
+    els.commandInput.value = els.modelSelect.value;
+  });
+
+  els.startDocker.addEventListener("click", () => {
+    els.commandInput.value = "docker start pepe_demo";
+    els.commandInput.focus();
+  });
+
+  els.enterDocker.addEventListener("click", () => {
+    els.commandInput.value = "docker exec -it pepe_demo bash";
+    els.commandInput.focus();
+  });
+
+  els.goDemoDir.addEventListener("click", () => {
+    els.commandInput.value = "cd $DEMO";
+    els.commandInput.focus();
+  });
+
+  els.goInfiniLM.addEventListener("click", () => {
+    els.commandInput.value = "cd $DEMO/InfiniLM";
+    els.commandInput.focus();
+  });
+
+  els.goTopoProfiler.addEventListener("click", () => {
+    els.commandInput.value = "cd $DEMO/Topo-profiler";
+    els.commandInput.focus();
+  });
+
+  els.topoCommand.addEventListener("click", () => {
+    els.commandInput.value = "python main.py";
+    els.commandInput.focus();
   });
 
   els.commandForm.addEventListener("submit", (event) => {
