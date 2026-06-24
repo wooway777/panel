@@ -1,7 +1,7 @@
 {
   "nvidia": {
     "ssh": {
-      "host": "172.22.163.40",
+      "host": "172.22.162.61",
       "user": "wuwei",
       "port": 22,
       "identityFile": "~/.ssh/id_ed25519"
